@@ -1,8 +1,14 @@
 class Solution {
 public:
     int singleNonDuplicate(vector<int>& nums) {
-        int xo = 0;
-        for(int i : nums) xo ^= i;
-        return xo;
+        int l = 0, h = nums.size() - 1;
+        while(l < h) {
+            int mid = l + (h - l) / 2;
+
+            if(mid % 2 == 1) mid--;
+            if(nums[mid] == nums[mid + 1]) l = mid + 2;
+            else h = mid;
+        }
+        return nums[l];
     }
 };
